@@ -1,0 +1,24 @@
+// Captures real 1440x900 screenshots of the studio into docs/screenshots/.
+import { fileURLToPath } from "node:url";
+import { dirname, resolve } from "node:path";
+import { mkdir } from "node:fs/promises";
+import { chromium } from "playwright-core";
+import { createServer, listen } from "../bin/serve.js";
+import { findChrome } from "../test/find-chrome.js";
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const out = resolve(ROOT, "docs/screenshots"); await mkdir(out, { recursive: true });
+const server = createServer(ROOT); const port = await listen(server);
+const browser = await chromium.launch({ executablePath: findChrome(), args: ["--no-sandbox"] });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
+const base = "http://127.0.0.1:" + port + "/";
+await page.goto(base + "#ai-pr", { waitUntil: "networkidle" });
+await page.waitForSelector(".cl");
+await page.screenshot({ path: out + "/hero.png" });
+await page.keyboard.press("ArrowDown"); await page.keyboard.press("ArrowDown"); await page.waitForTimeout(150);
+await page.screenshot({ path: out + "/migration.png" });
+await page.keyboard.press("ArrowDown"); await page.keyboard.press("s"); await page.waitForTimeout(150);
+await page.screenshot({ path: out + "/routes-unified.png" });
+await page.keyboard.press("s"); await page.click("#theme"); await page.keyboard.press("ArrowUp"); await page.keyboard.press("ArrowUp"); await page.keyboard.press("ArrowUp"); await page.waitForTimeout(150);
+await page.screenshot({ path: out + "/light.png" });
+await browser.close(); server.close();
+console.log("screenshots written to " + out);

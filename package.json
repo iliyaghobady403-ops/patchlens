@@ -1,0 +1,48 @@
+{
+  "name": "patchlens",
+  "version": "1.0.0",
+  "description": "Free, open-source, 100% client-side X-ray visual debugger & structural change map for massive AI-generated git diffs and .patch files.",
+  "type": "module",
+  "bin": {
+    "patchlens": "bin/patchlens.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "index.html",
+    "llms.txt",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node bin/patchlens.js",
+    "test": "node --test test/*.test.js",
+    "screenshot": "node tools/screenshot.js"
+  },
+  "keywords": [
+    "git-diff",
+    "code-review",
+    "pull-request",
+    "diff-viewer",
+    "patch",
+    "ai-code-review",
+    "structural-diff",
+    "devtools",
+    "risk-analysis",
+    "review-checklist"
+  ],
+  "author": "qyyur (https://t.me/qyyur)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iliyaghobady403-ops/patchlens.git"
+  },
+  "homepage": "https://iliyaghobady403-ops.github.io/patchlens/",
+  "bugs": "https://github.com/iliyaghobady403-ops/patchlens/issues",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}
