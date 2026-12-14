@@ -1,4 +1,4 @@
-:root { --accent: #a78bfa; --add: #4ade80; --del: #f87171; --add-bg: rgba(74, 222, 128, .09); --del-bg: rgba(248, 113, 113, .09); --add-hi: rgba(74, 222, 128, .28); --del-hi: rgba(248, 113, 113, .28); }
+:root { --accent: #e8b04b; --add: #4ade80; --del: #f87171; --add-bg: rgba(74, 222, 128, .09); --del-bg: rgba(248, 113, 113, .09); --add-hi: rgba(74, 222, 128, .28); --del-hi: rgba(248, 113, 113, .28); }
 [data-theme="light"] { --accent: #7c3aed; --accent-ink: #fff; --add: #16a34a; --del: #dc2626; --add-bg: #ecfdf3; --del-bg: #fef2f2; --add-hi: #bbf7d0; --del-hi: #fecaca; }
 .app { overflow-x: hidden; }
 .mapstrip { padding: 10px 16px 0; }
@@ -8,7 +8,7 @@
 .strip .seg2.sel { box-shadow: inset 0 0 0 2px var(--text); }
 .strip .seg2.noise { background: repeating-linear-gradient(45deg, var(--surface-2), var(--surface-2) 6px, var(--raised) 6px, var(--raised) 12px); color: var(--dim); }
 .strip .seg2.hidden { display: none; }
-.lv-high { background: #f87171; } .lv-medium { background: #fbbf24; } .lv-low { background: #a78bfa; } .lv-none { background: #52525b; }
+.lv-high { background: #f87171; } .lv-medium { background: #fbbf24; } .lv-low { background: #60a5fa; } .lv-none { background: #52525b; }
 .grid { display: grid; grid-template-columns: 340px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 10px; padding: 10px 16px; min-height: 0; }
 .clusters .panel-body { padding: 8px; }
 .cl { border: 1px solid var(--border); border-radius: 9px; padding: 9px 10px; margin-bottom: 7px; cursor: pointer; background: var(--raised); }
