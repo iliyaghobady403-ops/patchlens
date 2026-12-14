@@ -70,7 +70,7 @@ gh pr diff 123 > pr.patch                  # any GitHub PR
 curl -L https://github.com/OWNER/REPO/pull/123.diff > pr.diff
 ~~~
 
-**Local studio (Node 18+):**
+**Local studio (Node 20+):**
 
 ~~~bash
 npx github:iliyaghobady403-ops/patchlens                 # opens http://localhost:4174

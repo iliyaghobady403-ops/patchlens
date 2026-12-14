@@ -156,3 +156,12 @@ test("highlighter escapes HTML and marks tokens; intraline finds the changed spa
 test("every preset parses and clusters", () => {
   for (const p of PRESETS) { const f = analyze(parseDiff(p.make())); assert.ok(f.length >= 2, p.id); assert.ok(clusterFiles(f).length >= 2, p.id); }
 });
+
+test("CLI: missing files and bad input give a one-line error and exit 2", async () => {
+  const { spawnSync } = await import("node:child_process");
+  const run = (...a) => spawnSync(process.execPath, ["bin/patchlens.js", ...a], { encoding: "utf8" });
+  const r = run("analyze", "/definitely/missing.patch");
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /^patchlens: file not found: /);
+  assert.doesNotMatch(r.stderr, /    at /);
+});

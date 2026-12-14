@@ -52,13 +52,13 @@ function renderClusters() {
   $("#clusters").innerHTML = vis.map((c, i) => {
     const tags = c.riskTags.slice(0, 4).map((t) => '<span class="chip">' + esc(t.label) + "</span>").join("") + (c.riskTags.length > 4 ? '<span class="chip">+' + (c.riskTags.length - 4) + "</span>" : "");
     const files = c === cur ? '<div class="files">' + c.files.filter(matchFile).map((f) => '<div data-file="' + c.files.indexOf(f) + '" class="' + (c.files.indexOf(f) === S.file ? "cur" : "") + '"><span>' + esc(f.path) + '</span><span class="add">+' + f.additions + '</span><span class="del">−' + f.deletions + "</span></div>").join("") + "</div>" : "";
-    return '<div class="cl' + (c === cur ? " sel" : "") + '" data-ci="' + i + '"><div class="h"><span>' + c.icon + '</span><span class="nm">' + esc(c.name) + "</span>" + lvBadge(c.level) + '</div><div class="m"><span>' + c.files.length + " file" + (c.files.length > 1 ? "s" : "") + '</span><span class="add">+' + c.additions + '</span><span class="del">−' + c.deletions + "</span>" + (c.blastRadius.length ? "<span>💥 blast radius " + c.blastRadius.length + "</span>" : "") + '</div><div class="tags">' + (c.formatting ? '<span class="chip">safe to skim</span>' : tags) + "</div>" + files + "</div>";
+    return '<div class="cl' + (c === cur ? " sel" : "") + '" data-ci="' + i + '"><div class="h"><span class="nm">' + esc(c.name) + "</span>" + lvBadge(c.level) + '</div><div class="m"><span>' + c.files.length + " file" + (c.files.length > 1 ? "s" : "") + '</span><span class="add">+' + c.additions + '</span><span class="del">−' + c.deletions + "</span>" + (c.blastRadius.length ? "<span>💥 blast radius " + c.blastRadius.length + "</span>" : "") + '</div><div class="tags">' + (c.formatting ? '<span class="chip">safe to skim</span>' : tags) + "</div>" + files + "</div>";
   }).join("") || '<div class="empty">No clusters match</div>';
 }
 
 function renderStruct() {
   const c = curCluster(); if (!c) { $("#struct").innerHTML = ""; return; }
-  $("#sthead").innerHTML = c.icon + " " + esc(c.name) + ' <span class="sub">' + esc(c.desc) + '</span><span class="spacer"></span>' + lvBadge(c.level) + ' <span class="chip">score ' + c.score + "</span>";
+  $("#sthead").innerHTML = esc(c.name) + ' <span class="sub">' + esc(c.desc) + '</span><span class="spacer"></span>' + lvBadge(c.level) + ' <span class="chip">score ' + c.score + "</span>";
   const syms = (arr, cls, sign) => arr.map((s) => '<span class="sym ' + cls + '">' + sign + esc(s) + "</span>").join("");
   const symHtml = syms(c.symbols.added, "a", "+") + syms(c.symbols.modified, "m", "~") + syms(c.symbols.removed, "r", "");
   const checks = (c.formatting ? ['<li><input type="checkbox"><span><b>Formatting only</b>: whitespace/quotes/semicolons — confirm the formatter change is intended.</span></li>'] : []).concat(c.riskTags.map((t) => '<li><input type="checkbox"><span><b>' + esc(t.label) + "</b> <span class=\"badge " + (t.sev >= 4 ? "bad" : t.sev >= 3 ? "warn" : "info") + '">' + t.hits + "×</span> " + esc(t.check) + "</span></li>"));
@@ -82,7 +82,7 @@ function renderDiff() {
   if (f.binary) rows = '<tr class="fmt"><td colspan="' + cols + '">Binary file</td></tr>';
   f.hunks.forEach((h, hi) => {
     const key = f.path + "#" + hi;
-    if (h.formatting && S.hideNoise && !S.expanded.has(key)) { rows += '<tr class="fmt" data-expand="' + esc(key) + '"><td colspan="' + cols + '">✨ Formatting-only hunk (' + h.lines.filter((l) => l.type !== "ctx").length + " lines: quotes / semicolons / whitespace) — click to expand</td></tr>"; return; }
+    if (h.formatting && S.hideNoise && !S.expanded.has(key)) { rows += '<tr class="fmt" data-expand="' + esc(key) + '"><td colspan="' + cols + '">Formatting-only hunk (' + h.lines.filter((l) => l.type !== "ctx").length + " lines: quotes / semicolons / whitespace) — click to expand</td></tr>"; return; }
     rows += '<tr class="hunk"><td colspan="' + cols + '">@@ -' + h.oldStart + "," + h.oldLines + " +" + h.newStart + "," + h.newLines + " @@ " + esc(h.context) + (h.formatting ? "  · formatting only" : "") + "</td></tr>";
     if (!split) {
       for (const l of h.lines) rows += '<tr class="' + (l.type === "ctx" ? "" : l.type) + '"><td class="n">' + (l.oldNo ?? "") + '</td><td class="n">' + (l.newNo ?? "") + '</td><td class="s">' + (l.type === "add" ? "+" : l.type === "del" ? "−" : "") + "</td><td>" + highlight(l.text, f.lang) + "</td></tr>";

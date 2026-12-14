@@ -9,6 +9,11 @@ import { parseDiff } from "../src/core/parse.js";
 import { analyze } from "../src/core/analyze.js";
 import { clusterFiles, summary } from "../src/core/cluster.js";
 import { reviewChecklist, reportJSON, logicPatch } from "../src/core/export.js";
+// Friendly errors instead of stack traces (missing files, bad JSON).
+const fail = (e) => { console.error("patchlens: " + (e && e.code === "ENOENT" ? "file not found: " + e.path : e && e.code === "EISDIR" ? "expected a file, got a directory" : (e && e.message) || String(e))); process.exit(2); };
+process.on("uncaughtException", fail);
+process.on("unhandledRejection", fail);
+
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
